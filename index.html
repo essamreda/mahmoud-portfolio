@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud Soliman — Civil Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ LIGHTBOX ══ -->
+<div id="lightbox">
+  <div id="lb-counter"></div>
+  <div class="lb-nav" id="lb-prev" onclick="lbNav(-1)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </div>
+  <div id="lb-img-wrap">
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div id="lb-caption">
+    <span id="lb-cap-ar"></span>
+    <span id="lb-cap-en"></span>
+  </div>
+  <div class="lb-nav" id="lb-next" onclick="lbNav(1)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </div>
+  <div id="lb-close" onclick="closeLightbox()">✕</div>
+  <div id="lb-thumbs"></div>
+</div>
+
+<div class="wrap">
+<!-- LEFT SIDEBAR -->
+<div class="left">
+  <div class="photo-block">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAEsASwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2dna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6nopKKACg0lFAGN4p404/UV5v4AOdHkP/AE2f/wBCNejeKz/xLj9a83+H5/4kr/8AXZ//AEI1S2IfxHQ3p/0Kf/dNcb8E/wDkadU/3P8A2Y12N9/x4z/7tcX8ET/xVWpj/Y/9mNTLdFLZnu4o4FNooGBNITQaSmAZpsh/dt9KcelQyt+7b6UAeZa+c+KrP/fb+VdQh5Fcprjf8VTZ/wC3f+VdWmrRnE8a+J//ACOFljup/nW7p7fuU+lYXxOOPGFl/un/AErctP8AUJ9K5J/EdcPhNAc1zup8XslXR1zmp8XslSWihg5pWyKUdaVxQWQEZpjDBqY1EeWpiGS/dpoHy1I6/LTe1SykVZFw3FKF4pz8nmj6UMSDGFrE1cfvyf9mt3HymsLWB+/OP7lIpnmU5/fPn+8f50+FqguG/ev8A7x/nRE2K5JK51RZPdScVSdzvFPun4qoXywohHQJy1Oj0BUmlwX2uORXVapqbm0igAX5epFcHpsm2QsCQR3ratBK775G4PqaiUX0OWrFydyK+eS7VkQYPtWauqT2w8p03FeM16n8N/DtrrWoSG4AeOLqvqa7HUfhjp8l27xRBUbkDFaU6DlG9jhknc+jKWm5pcivWELig0maM0AYfi3/kHE+4rzf4ff8AIFb/AK6v/wChGvR/FuP7Nb6ivOPh/wD8gVv+ur/+hGqWxm9zoL//AI8Zv92uL+CQ/wCKr1L/AHP/AGY12l//AMeM3+7XF/BPjxXqX+5/7MamW6LWzPdhRSZozQMMUUZoNADW6VUnP7t/pVt/u1Ruf9U/0poTPONZ58UWZP8Afb+VdYgrktX/AORnsf8Aeb+VdcnaqZETxf4oj/isLL/dP863NOP7lPpWN8UBnxfY/wC6f51s6fxEmPSuOfxHXT+E0ohXNap/x/SfSulirnNUH+nSUjRFJOuK
+    " alt="Mahmoud Soliman">
+  </div>
+  <div class="name-block">
+    <div class="eyebrow">Portfolio</div>
+    <h1 class="full-name">Mahmoud <span>Soliman</span></h1>
+    <div class="role-tag">Civil Engineer</div>
+  </div>
+  <div class="div-line"></div>
+  <div class="block">
+    <div class="block-title">Contact</div>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div>
+        <span class="cb-label">Phone</span>
+        <span class="cb-val">+20 100 000 0000</span>
+      </div>
+    </div>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div>
+        <span class="cb-label">Email</span>
+        <span class="cb-val">mahmoud.soliman@example.com</span>
+      </div>
+    </div>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+      <div>
+        <span class="cb-label">Facebook</span>
+        <span class="cb-val">/mahmoud.soliman</span>
+      </div>
+    </div>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+      <div>
+        <span class="cb-label">LinkedIn</span>
+        <span class="cb-val">/in/mahmoud-soliman</span>
+      </div>
+    </div>
+  </div>
+  <div class="div-line"></div>
+  <div class="block">
+    <div class="block-title">Skills</div>
+    <div class="sk-row">
+      <div class="sk-top">
+        <span class="sk-name">AutoCAD</span>
+        <span class="sk-pct">90%</span>
+      </div>
+      <div class="sk-track"><div class="sk-fill" style="width: 90%;"></div></div>
+    </div>
+    <div class="sk-row">
+      <div class="sk-top">
+        <span class="sk-name">SAP2000</span>
+        <span class="sk-pct">85%</span>
+      </div>
+      <div class="sk-track"><div class="sk-fill" style="width: 85%;"></div></div>
+    </div>
+    <div class="sk-row">
+      <div class="sk-top">
+        <span class="sk-name">ETABS</span>
+        <span class="sk-pct">80%</span>
+      </div>
+      <div class="sk-track"><div class="sk-fill" style="width: 80%;"></div></div>
+    </div>
+    <div class="sk-row">
+      <div class="sk-top">
+        <span class="sk-name">Primavera P6</span>
+        <span class="sk-pct">75%</span>
+      </div>
+      <div class="sk-track"><div class="sk-fill" style="width: 75%;"></div></div>
+    </div>
+    <div class="sk-row">
+      <div class="sk-top">
+        <span class="sk-name">Microsoft Office</span>
+        <span class="sk-pct">95%</span>
+      </div>
+      <div class="sk-track"><div class="sk-fill" style="width: 95%;"></div></div>
+    </div>
+  </div>
+  <div class="div-line"></div>
+  <div class="block">
+    <div class="block-title">Languages</div>
+    <div class="lang-row">
+      <span class="lang-name">Arabic</span>
+      <span class="lang-badge">Native</span>
+    </div>
+    <div class="lang-row">
+      <span class="lang-name">English</span>
+      <span class="lang-badge">Fluent</span>
+    </div>
+  </div>
+  <div class="div-line"></div>
+  <div class="block">
+    <div class="block-title">Personal Info</div>
+    <div class="pi-row">
+      <span>Nationality</span>
+      <span>Egyptian</span>
+    </div>
+    <div class="pi-row">
+      <span>Date of Birth</span>
+      <span>01/01/1990</span>
+    </div>
+    <div class="pi-row">
+      <span>Military Status</span>
+      <span>Completed</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="right">
+  <div class="section" id="about">
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About Me</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-n">10+</div>
+        <div class="stat-l">Years Experience</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">50+</div>
+        <div class="stat-l">Projects Completed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">100%</div>
+        <div class="stat-l">Client Satisfaction</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">5+</div>
+        <div class="stat-l">Awards Won</div>
+      </div>
+    </div>
+    <p class="about-text">As a highly skilled and experienced Civil Engineer with over 10 years of experience in structural design, project management, and construction supervision, I am passionate about delivering innovative and sustainable engineering solutions. My expertise spans across various sectors, including residential, commercial, and industrial projects. I am proficient in using industry-leading software such as AutoCAD, SAP2000, ETABS, and Primavera P6. I am committed to continuous learning and professional development, always seeking new challenges to expand my knowledge and skills.</p>
+  </div>
+
+  <div class="section" id="projects">
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- Project Card 1 -->
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-header-top">
+          <div>
+            <div class="proj-num">Project 01</div>
+            <h3 class="proj-name-ar">تصميم وإنشاء مجمع سكني فاخر</h3>
+            <div class="proj-name-en">Luxury Residential Complex Design & Construction</div>
+          </div>
+          <span class="proj-period">2020 - 2022</span>
+        </div>
+        <div class="proj-company-ar">شركة البناء الحديث</div>
+      </div>
+      <div class="proj-desc">تضمن المشروع تصميم وتنفيذ مجمع سكني متكامل يضم وحدات سكنية فاخرة، ومرافق ترفيهية، وبنية تحتية متطورة. قمت بالإشراف على جميع مراحل المشروع من التصميم الأولي حتى التسليم النهائي، مع التركيز على الجودة والكفاءة.</div>
+      <div class="proj-tags">
+        <span class="p-tag">تصميم إنشائي</span>
+        <span class="p-tag">إدارة مشاريع</span>
+        <span class="p-tag">إشراف على التنفيذ</span>
+        <span class="p-tag">هياكل خرسانية</span>
+      </div>
+      <div class="phase-label phase-done">Completed</div>
+      <div class="img-grid-3">
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+1+Image+1" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">تصميم الواجهة الرئيسية</span>
+            <span class="img-cap-en">Main Facade Design</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+1+Image+2" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">مخطط الطابق الأرضي</span>
+            <span class="img-cap-en">Ground Floor Plan</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+1+Image+3" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">منظر جوي للمجمع</span>
+            <span class="img-cap-en">Aerial View of Complex</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Card 2 -->
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-header-top">
+          <div>
+            <div class="proj-num">Project 02</div>
+            <h3 class="proj-name-ar">تحليل وتصميم جسر خرساني</h3>
+            <div class="proj-name-en">Concrete Bridge Analysis & Design</div>
+          </div>
+          <span class="proj-period">2018 - 2019</span>
+        </div>
+        <div class="proj-company-ar">مكتب استشارات هندسية</div>
+      </div>
+      <div class="proj-desc">قمت بإجراء التحليل الإنشائي والتصميم الكامل لجسر خرساني يربط بين ضفتي نهر، مع الأخذ في الاعتبار الأحمال المرورية والظروف البيئية. تم استخدام برامج متخصصة لضمان سلامة وكفاءة التصميم.</div>
+      <div class="proj-tags">
+        <span class="p-tag">تحليل إنشائي</span>
+        <span class="p-tag">تصميم جسور</span>
+        <span class="p-tag">نمذجة ثلاثية الأبعاد</span>
+        <span class="p-tag">SAP2000</span>
+      </div>
+      <div class="phase-label phase-done">Completed</div>
+      <div class="img-grid-2">
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+2+Image+1" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">نموذج الجسر ثلاثي الأبعاد</span>
+            <span class="img-cap-en">3D Bridge Model</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+2+Image+2" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">تفاصيل التسليح</span>
+            <span class="img-cap-en">Reinforcement Details</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Card 3 -->
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-header-top">
+          <div>
+            <div class="proj-num">Project 03</div>
+            <h3 class="proj-name-ar">إدارة مشروع بناء مستشفى</h3>
+            <div class="proj-name-en">Hospital Construction Project Management</div>
+          </div>
+          <span class="proj-period">2016 - 2018</span>
+        </div>
+        <div class="proj-company-ar">شركة المقاولون العرب</div>
+      </div>
+      <div class="proj-desc">توليت مسؤولية إدارة مشروع بناء مستشفى حديث بسعة 200 سرير، بما في ذلك التخطيط الزمني، إدارة الموارد، ومراقبة الجودة. تم تسليم المشروع في الموعد المحدد وفي حدود الميزانية.</div>
+      <div class="proj-tags">
+        <span class="p-tag">إدارة مشاريع</span>
+        <span class="p-tag">تخطيط زمني</span>
+        <span class="p-tag">مراقبة جودة</span>
+        <span class="p-tag">Primavera P6</span>
+      </div>
+      <div class="phase-label phase-done">Completed</div>
+      <div class="img-grid-3">
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+3+Image+1" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">واجهة المستشفى</span>
+            <span class="img-cap-en">Hospital Facade</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+3+Image+2" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">قاعة الاستقبال</span>
+            <span class="img-cap-en">Reception Hall</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+        <div class="img-slot" onclick="openLightbox(this)">
+          <img src="https://via.placeholder.com/400x300/C8A96E/FFFFFF?text=Project+3+Image+3" alt="">
+          <div class="img-caption">
+            <span class="img-cap-ar">غرفة عمليات</span>
+            <span class="img-cap-en">Operating Room</span>
+          </div>
+          <div class="img-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M18 13v6M3 15v6h6M8 18h6"/><path d="M10 12L3 5M21 3L14 10M3 21L10 14M21 21L14 14"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="experience">
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Senior Civil Engineer</div>
+        <div class="exp-co">Modern Construction Company</div>
+        <div class="proj-strip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <div class="proj-text"><strong>Key Projects:</strong> Luxury Residential Complex, Commercial Tower</div>
+        </div>
+        <ul class="bul-list">
+          <li>Led structural design and analysis for multi-story buildings and infrastructure projects.</li>
+          <li>Managed project timelines, budgets, and resources to ensure on-time and within-budget delivery.</li>
+          <li>Supervised on-site construction activities, ensuring compliance with design specifications and safety standards.</li>
+          <li>Collaborated with architects and other engineering disciplines to integrate designs and resolve technical issues.</li>
+        </ul>
+      </div>
+      <span class="exp-date">2019 - Present</span>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Civil Engineer</div>
+        <div class="exp-co">Engineering Consulting Office</div>
+        <div class="proj-strip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <div class="proj-text"><strong>Key Projects:</strong> Concrete Bridge, Industrial Facility</div>
+        </div>
+        <ul class="bul-list">
+          <li>Performed structural calculations and prepared detailed engineering drawings using AutoCAD.</li>
+          <li>Assisted in the preparation of technical reports, specifications, and tender documents.</li>
+          <li>Conducted site investigations and provided technical support during construction phases.</li>
+          <li>Gained experience in various structural systems, including reinforced concrete and steel structures.</li>
+        </ul>
+      </div>
+      <span class="exp-date">2015 - 2019</span>
+    </div>
+  </div>
+
+  <div class="section" id="education">
+    <div class="sec-header">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Education</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-top">
+        <div>
+          <div class="edu-deg">Master of Science in Civil Engineering</div>
+          <div class="edu-school">Cairo University</div>
+          <div class="edu-date">2014 - 2016</div>
+        </div>
+        <div class="edu-badge">Graduated with Honors</div>
+      </div>
+      <div class="edu-bottom">
+        <span class="edu-badge">Structural Engineering</span>
+        <span class="edu-badge">Advanced Concrete Design</span>
+        <span class="edu-badge">Finite Element Analysis</span>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-top">
+        <div>
+          <div class="edu-deg">Bachelor of Science in Civil Engineering</div>
+          <div class="edu-school">Ain Shams University</div>
+          <div class="edu-date">2009 - 2014</div>
+        </div>
+        <div class="edu-badge">Excellent with Honors</div>
+      </div>
+      <div class="edu-bottom">
+        <span class="edu-badge">Civil Engineering</span>
+        <span class="edu-badge">Construction Management</span>
+        <span class="edu-badge">Geotechnical Engineering</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="awards">
+    <div class="sec-header">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Awards & Certifications</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <ul class="bul-list">
+      <li>**Certified Project Management Professional (PMP)** - Project Management Institute (PMI), 2018</li>
+      <li>**Advanced AutoCAD Certification** - Autodesk, 2017</li>
+      <li>**Structural Engineer of the Year** - Egyptian Syndicate of Engineers, 2021</li>
+      <li>**Excellence in Structural Design Award** - Modern Construction Company, 2020</li>
+    </ul>
+  </div>
+
+  <div class="section" id="contact">
+    <div class="sec-header">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Contact Me</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <p class="about-text">I am always open to new opportunities and collaborations. Feel free to reach out to me through any of the following channels:</p>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div>
+        <span class="cb-label">Phone</span>
+        <span class="cb-val">+20 100 000 0000</span>
+      </div>
+    </div>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div>
+        <span class="cb-label">Email</span>
+        <span class="cb-val">mahmoud.soliman@example.com</span>
+      </div>
+    </div>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+      <div>
+        <span class="cb-label">Facebook</span>
+        <span class="cb-val">/mahmoud.soliman</span>
+      </div>
+    </div>
+    <div class="cb-item">
+      <div class="cb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+      <div>
+        <span class="cb-label">LinkedIn</span>
+        <span class="cb-val">/in/mahmoud-soliman</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
